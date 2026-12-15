@@ -12,6 +12,8 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
       - name: Build APK
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: gradle wrapper && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
